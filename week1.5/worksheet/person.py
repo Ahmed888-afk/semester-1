@@ -7,8 +7,28 @@ class Person:
     A Person, with a name and a date of birth.
     """
 
-    # Write a constructor here to create and initialize name and
-    # birth fields (see README.md for further details)
+    def __init__(self, name, birth):
+        """
+        Creates a Person, given a name and a date of birth.
+        """
+        if not isinstance(name, str):
+            raise TypeError("name must be a string")
+        if name == "":
+            raise ValueError("name cannot be empty")
+        if not isinstance(birth, date):
+            raise TypeError("birth must be a date object")
+        self.name = name
+        self.birth = birth
 
-    # Implement methods initials() and is_birthday() here
-    # (see README.md for further details)
+    def initials(self):
+        """
+        Returns the uppercased initials of each part of this person's name.
+        """
+        return "".join(part[0].upper() for part in self.name.split())
+
+    def is_birthday(self):
+        """
+        Returns True if today is this person's birthday, False otherwise.
+        """
+        today = date.today()
+        return (self.birth.month, self.birth.day) == (today.month, today.day)
